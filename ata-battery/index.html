@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATA Battery bağlantıları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#0f0f10);--card:light-dark(#ffffff,#1b1b1d);--ink:light-dark(#111111,#f3f2ef);--mut:light-dark(#5d5d62,#a6a6ab);--line:light-dark(#e3e1dc,#2c2c30);--acc:#111111;--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:460px;margin:0 auto;padding:36px 18px 28px;display:grid;gap:14px}
+.head{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:8px}
+.logo{width:96px;height:96px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.logo svg{width:52px;height:52px}
+h1{font-size:30px;line-height:1.05;font-weight:800;margin:6px 0 0}
+.sub{color:var(--mut);margin:0;font-size:15px}
+.sample{font-size:13px;color:var(--mut);text-align:center;margin:-4px 0 4px}
+a.btn,button.btn{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font:600 17px "Hanken Grotesk",sans-serif;border:1px solid var(--line);cursor:pointer;text-align:left}
+.btn .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff}
+:root[data-theme=dark] .btn .ic{background:#f3f2ef;color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn .ic{background:#f3f2ef;color:#111}}
+.btn .ic svg{width:22px;height:22px}
+.btn span.t{flex:1}
+.btn small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.btn .go{flex:none;color:var(--mut);font-size:20px}
+a.btn.main{background:#111;color:#fff;border-color:#111;min-height:76px}
+a.btn.main .ic{background:#fff;color:#111}
+a.btn.main small{color:#cfcfd4}
+a.btn.main .go{color:#fff}
+.stars{letter-spacing:2px;font-size:14px;color:#f5c518}
+.btn:focus-visible,.cp:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.btn:active{transform:scale(.99)}
+.iban{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.iban button.btn{border:0;border-radius:0}
+.ib{display:none;padding:4px 16px 16px;gap:10px}
+.iban.open .ib{display:grid}
+.row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.row div{flex:1}
+.row b{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.row code{font:600 16px "Hanken Grotesk",sans-serif;overflow-wrap:anywhere}
+.cp{flex:none;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.cp.ok{background:#111;color:#fff;border-color:#111}
+.note{font-size:13px;color:var(--mut);margin:0}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:14px}
+footer b{color:var(--ink);font-weight:800}
+</style>
+<main>
+ <header class="head">
+  <div style="display:flex;gap:14px;justify-content:center"><img src="on.png" alt="ATA Battery logosu" style="height:120px;width:auto"><img src="arka.png" alt="bw Biva logosu" style="height:120px;width:auto"></div>
+  <h1 id="ad">ATA Battery</h1>
+  <p class="sub" id="alt">Çankaya, Ankara</p>
+ </header>
+
+ <a class="btn main" id="lGoogle" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 12.2c0-.7-.1-1.3-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" opacity=".75"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z" opacity=".55"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 5.9 12 5.9z" opacity=".9"/></svg></span><span class="t">Google'da yorum yapın<small><span class="stars">★★★★★</span> Görüşünüz bizim için önemli</small></span><span class="go" aria-hidden="true">›</span></a>
+
+ <a class="btn" id="lInsta" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="t">Instagram<small id="sInsta"></small></span><span class="go" aria-hidden="true">›</span></a>
+
+ <a class="btn" id="lWa" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span><span class="t">WhatsApp'tan yazın<small id="sWa"></small></span><span class="go" aria-hidden="true">›</span></a>
+
+ <a class="btn" id="lWeb" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="t">Web sitemiz<small id="sWeb"></small></span><span class="go" aria-hidden="true">›</span></a>
+
+ <div class="iban" id="ibanBox">
+  <button class="btn" id="ibanBtn" type="button" aria-expanded="false" aria-controls="ibanPanel"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 3v13a5 5 0 0 0 9-3"/><path d="M5 10l9-3M5 14l9-3"/></svg></span><span class="t">IBAN ile ödeme<small>Ad soyad ve IBAN'ı kopyalayın</small></span><span class="go" aria-hidden="true" id="ibanArrow">⌄</span></button>
+  <div class="ib" id="ibanPanel">
+   <div class="row"><div><b>Alıcı adı</b><code id="vName"></code></div><button class="cp" type="button" data-c="vName">Kopyala</button></div>
+   <div class="row"><div><b>IBAN</b><code id="vIban"></code></div><button class="cp" type="button" data-c="vIban">Kopyala</button></div>
+   <div class="row"><div><b>Banka</b><code id="vBank"></code></div></div>
+   <p class="note">Havale açıklamasına adınızı yazmayı unutmayın.</p>
+  </div>
+ </div>
+
+ <footer>Bu sayfa <b>HEPHA Studio</b> tarafından hazırlandı</footer>
+</main>
+
+<script>
+{
+/* Her müşteri için sadece bu bilgileri değiştir */
+const D={
+ ad:"ATA Battery",
+ alt:"Çankaya, Ankara",
+ google:"https://search.google.com/local/writereview?placeid=ChIJvx_qJChP0xQRnQJ65F89C9s",
+ instagram:"atabattery.tr",
+ whatsapp:"905360358040",
+ whatsappMesaj:"Merhaba, bilgi almak istiyorum.",
+ web:"https://atabattery.com.tr/",
+ ibanAd:"",
+ iban:"",
+ banka:""
+};
+const $=i=>document.getElementById(i);
+if(!D.iban)$('ibanBox').hidden=true;
+document.title=D.ad+" bağlantıları";
+$('ad').textContent=D.ad;$('alt').textContent=D.alt;
+$('lGoogle').href=D.google;
+$('lInsta').href='https://instagram.com/'+encodeURIComponent(D.instagram);$('sInsta').textContent='@'+D.instagram;
+$('lWa').href='https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(D.whatsappMesaj);
+$('sWa').textContent='+'+D.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4 $5');
+$('lWeb').href=D.web;$('sWeb').textContent=D.web.replace(/^https?:\/\/(www\.)?/,'');
+$('vName').textContent=D.ibanAd;$('vIban').textContent=D.iban;$('vBank').textContent=D.banka;
+const box=$('ibanBox'),btn=$('ibanBtn');
+btn.addEventListener('click',()=>{const o=box.classList.toggle('open');btn.setAttribute('aria-expanded',o);$('ibanArrow').textContent=o?'⌃':'⌄'});
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+ const el=$(b.dataset.c),txt=b.dataset.c==='vIban'?el.textContent.replace(/\s/g,''):el.textContent;
+ let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
+  try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}catch(e2){}
+ }
+ b.textContent=ok?'Kopyalandı':'Seçildi, kopyalayın';b.classList.toggle('ok',ok);
+ setTimeout(()=>{b.textContent='Kopyala';b.classList.remove('ok')},2000);
+}));
+}
+</script>
+</body>
+</html>
